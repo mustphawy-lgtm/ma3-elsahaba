@@ -163,6 +163,15 @@ function openShare(kind, id){
   nb.onclick = async () => { try { await navigator.share({ title: d.title, text: d.text, url: d.url }); dlg.close(); } catch(x) {} };
   dlg.showModal();
 }
+/* برنامج موسمي: شريط في الرئيسية يختفي تلقائيًا مع دخول رمضان ١٤٤٨ (فلكيًا ٨ فبراير ٢٠٢٧) */
+function seasonHTML(){
+  if (Date.now() >= new Date(2027, 1, 8).getTime()) return "";
+  return `<a class="season-band" href="/rajab/">
+    <span class="sb-txt"><span class="sb-k"><i aria-hidden="true"></i>برنامج موسمي · رجب وشعبان</span>
+    <span class="sb-t">ازرع قبل أن تحصد</span>
+    <span class="sb-d">ستون يومًا استعدادًا لرمضان: جدولٌ تتابعه يومًا بيوم، أو تصنع جدولك الخاص وتطبعه.</span></span>
+    <span class="sb-go">ابدأ البرنامج <span aria-hidden="true">←</span></span></a>`;
+}
 function home(){
   const LATEST = "hamza"; /* آخر حلقة نزلت على القناة */
   const latest = byId[LATEST] || list.find(l => l.video), lp = partsOf(latest)[0];
@@ -174,6 +183,7 @@ function home(){
       <div class="nm">${esc(latest.name)}</div><p class="q">${esc(latest.title)}</p>
 </a>
   </section>
+  ${seasonHTML()}
   ${progHTML()}
   <section class="sec ten-sec">
     <div class="sec-h"><h2>العشرة المبشرون بالجنة</h2><p class="ui ten-note">«أبو بكر في الجنة، وعمر في الجنة...» رواه الترمذي عن عبد الرحمن بن عوف</p></div>

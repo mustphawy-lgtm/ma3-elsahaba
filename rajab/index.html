@@ -4,7 +4,7 @@
 <meta name="description" content="برنامج عملي لستين يومًا في رجب وشعبان استعدادًا لرمضان، مع ما ثبت وما لم يثبت في الشهرين.">
 <link rel="canonical" href="https://www.ma3elsahaba.com/rajab/"><meta property="og:title" content="ازرع قبل أن تحصد: برنامج رجب وشعبان"><meta property="og:image" content="https://www.ma3elsahaba.com/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600&family=Amiri:wght@400;700&display=swap">
+<link rel="stylesheet" crossorigin="anonymous" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600&family=Amiri:wght@400;700&display=swap">
 <style>
 @font-face{font-family:"NT Panorama Naskh";src:url(/fonts/panorama.woff2) format("woff2");font-weight:400;size-adjust:112%;font-display:swap}
 @font-face{font-family:"Zanjabeel";src:url(/fonts/zanjabeel.woff2) format("woff2");font-weight:400;size-adjust:86%;font-display:swap}
@@ -81,6 +81,47 @@ th{font-weight:500;color:var(--muted);font-size:13px}
 .r{color:var(--bad)}.g{color:var(--ok)}
 .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
 .btn{text-decoration:none;font:inherit;font-size:14px;border:1px solid var(--rule);background:var(--sheet);color:var(--ink);border-radius:99px;padding:8px 16px;cursor:pointer}
+.mode{min-height:0}.tag-mine{display:inline-block;font-size:13px;background:var(--gold);color:var(--sheet);border-radius:99px;padding:3px 12px;margin-bottom:10px}
+.builder{background:var(--sheet);border:1px solid var(--gold);border-radius:16px;margin:4px 0 18px;overflow:hidden}
+.builder>summary{list-style:none;cursor:pointer;display:flex;gap:14px;align-items:center;padding:14px 18px}
+.builder>summary::-webkit-details-marker{display:none}
+.b-plus{flex:none;width:34px;height:34px;border-radius:50%;background:var(--gold);color:var(--sheet);display:grid;place-items:center;font-size:22px;line-height:1;transition:transform .2s}
+.builder[open] .b-plus{transform:rotate(45deg)}
+.builder summary b{display:block;font-weight:500;font-size:16px}.builder summary small{color:var(--muted);font-size:13px}
+.b-body{display:grid;grid-template-columns:1fr 1.4fr;gap:22px;padding:4px 18px 18px;border-top:1px solid var(--rule)}
+@media (max-width:720px){.b-body{grid-template-columns:1fr}}
+.b-col h3{font-family:var(--f-name);font-weight:400;font-size:24px;margin:12px 0 2px}
+.b-hint{font-size:12.5px;color:var(--muted);margin:2px 0 8px}
+.bl{display:flex;gap:8px;align-items:center;padding:7px 0;font-size:14.5px;border-bottom:1px dashed var(--rule);cursor:pointer}
+.bl input{width:18px;height:18px;accent-color:var(--gold)}.bl.lock{color:var(--muted);cursor:default}
+.sugs{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.sug{font:inherit;font-size:12.5px;background:var(--paper);color:var(--ink-2);border:1px dashed var(--rule);border-radius:99px;padding:5px 11px;cursor:pointer}
+.sug:hover{border-color:var(--gold);color:var(--gold)}
+.addrow{display:flex;gap:8px}.addrow input,.nm-l input{flex:1;min-width:0;font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:10px;padding:9px 12px}
+.freq{display:flex;gap:16px;font-size:14px;margin:10px 0 6px}.freq input{accent-color:var(--gold)}
+.wdays{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.wd{font:inherit;font-size:13px;border:1px solid var(--rule);background:var(--paper);color:var(--ink-2);border-radius:99px;padding:5px 10px;cursor:pointer}
+.wd[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--sheet)}
+.clist{list-style:none;margin:10px 0 0;padding:0}
+.clist li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 12px;border:1px solid var(--rule);border-radius:12px;margin-bottom:6px;background:var(--paper)}
+.clist li b{display:block;font-weight:500;font-size:14.5px}.clist li small{font-size:12px;color:var(--muted)}
+.clist li.empty{justify-content:center;color:var(--muted);font-size:13px;border-style:dashed}
+.del{font:inherit;font-size:12.5px;color:var(--bad);background:none;border:0;cursor:pointer;padding:6px}
+.b-foot{grid-column:1/-1;border-top:1px solid var(--rule);padding-top:12px}
+.nm-l{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--muted);max-width:360px}
+.btn.solid{background:var(--ink);color:var(--paper);border-color:var(--ink)}.btn:disabled{opacity:.6;cursor:progress}
+.ck.mine input{accent-color:var(--gold)}.ck.mine span{color:var(--ink)}
+#printRoot{position:fixed;inset-inline-start:-10000px;top:0}
+.pp{width:794px;height:1123px;padding:42px 46px;box-sizing:border-box;background:#FAF9F6;color:#161A2A;font-family:"Readex Pro",Tahoma,sans-serif;display:flex;flex-direction:column;direction:rtl}
+.pt{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #A9822F;padding-bottom:10px;margin-bottom:10px}
+.pk{font-size:12px;color:#A9822F}.ph{font-family:"NT Panorama Naskh","Amiri",serif;font-size:38px;line-height:1.3}.ps{font-size:12px;color:#3B3F52}.pn{font-size:12px;color:#6E7183}
+.pp table{width:100%;border-collapse:collapse;background:none;border-radius:0}
+.pp th{background:#161A2A;color:#FAF9F6;font-weight:500;padding:6px 3px;font-size:.92em;line-height:1.3;vertical-align:middle;text-align:center;border:0}
+.pp td{border-bottom:1px solid #D8D4CA;padding:0 4px;height:26.5px;text-align:center;vertical-align:middle}
+.pp td.h{text-align:start;font-weight:600;white-space:nowrap}.pp td.g{text-align:start;color:#6E7183;white-space:nowrap}
+.pp td.c i{display:inline-block;width:13px;height:13px;border:1.4px solid #2C6E49;border-radius:3px}.pp td.x{background:#EFECE4}
+.pp tr.wk td{border-top:2px solid #A9822F}
+.pl{font-size:12px;margin:12px 0 0;padding-inline-start:18px;line-height:1.8}.pf{font-size:11px;color:#6E7183;margin-top:auto}
 footer{padding:30px 0 50px;font-size:13px;color:var(--muted);border-top:1px solid var(--rule)}
 </style></head><body>
 <div class="wrap">
@@ -124,10 +165,37 @@ footer{padding:30px 0 50px;font-size:13px;color:var(--muted);border-top:1px soli
 <section id="plan">
 <h2>الجدول</h2>
 <p class="sub">علِّم على ما أتممته كل يوم. التدرج المقترح: بذرةٌ جديدة كل أسبوع والقديمة باقية، والبذرة التي لم يحِن أسبوعها تظهر بلون أخفّ. ومن أراد أن يبدأ بالأعمال كلها من أول رجب فخاناتها مفتوحة له.</p>
+<div class="mode" id="modeBar"></div>
+<details class="builder" id="builder">
+<summary><span class="b-plus" aria-hidden="true">+</span><span><b>أنشئ جدولك الخاص</b><small>أضف أعمالك، واختر أيامها، ثم تابعه هنا أو حمّله واطبعه</small></span></summary>
+<div class="b-body">
+<div class="b-col">
+<h3>الأعمال الأساسية</h3>
+<p class="b-hint">تبقى في جدولك، ولك أن ترفع منها ما لا يناسبك. الصلوات لا تُرفع.</p>
+<div id="baseList"></div>
+</div>
+<div class="b-col">
+<h3>أعمالي</h3>
+<div class="sugs" id="sugs"></div>
+<div class="addrow"><input id="newT" maxlength="40" placeholder="اكتب عملًا، مثل: طلب علم، صفحة من كتاب"><button class="btn solid" id="addB" type="button">أضف</button></div>
+<div class="freq" role="group" aria-label="الأيام"><label><input type="radio" name="fq" value="all" checked> كل يوم</label><label><input type="radio" name="fq" value="some"> أيام محددة</label></div>
+<div class="wdays" id="wdays" hidden></div>
+<ul id="customList" class="clist"></ul>
+<p class="b-hint" id="capNote"></p>
+</div>
+<div class="b-foot">
+<label class="nm-l">الاسم على الجدول المطبوع <input id="pName" maxlength="40" placeholder="اختياري"></label>
+<div class="btns"><button class="btn solid" id="pdfB" type="button">تحميل جدولي (PDF)</button><button class="btn" id="useDef" type="button">العودة إلى الجدول الأساسي</button></div>
+<p class="b-hint" id="pdfMsg" aria-live="polite"></p>
+</div>
+</div>
+</details>
 <div class="prog"><div class="track"><div class="fill" id="fill"></div></div><div class="pct" id="pct"></div></div>
 <div id="weeks"></div>
-<div class="btns"><a class="btn" href="/rajab/rajab-shaban-1448.pdf" download>تحميل الجدول للطباعة (PDF)</a><button class="btn" id="reset">مسح علاماتي</button></div>
+<div class="btns"><a class="btn" href="/rajab/rajab-shaban-1448.pdf" download>تحميل الجدول الأساسي (PDF)</a><button class="btn" id="reset">مسح علاماتي</button></div>
 </section>
+<div id="printRoot" aria-hidden="true"></div>
+
 
 <section>
 <h2>ما ثبت وما لم يثبت</h2>
@@ -154,11 +222,14 @@ footer{padding:30px 0 50px;font-size:13px;color:var(--muted);border-top:1px soli
 
 <footer>تحت إشراف أ. مصطفى خالد</footer>
 </div>
+<script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
 (function(){
-var S={};function load(){try{S=JSON.parse(localStorage.getItem('ma3-rajab-1448')||'{}')}catch(e){S={}}}
-function save(){try{localStorage.setItem('ma3-rajab-1448',JSON.stringify(S))}catch(e){}}
-load();
+var KEY='ma3-rajab-1448',S={};
+try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){S={}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 var start=new Date(2026,11,10);
 function ar(n){return Number(n).toLocaleString('ar-EG')}
 var DN=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
@@ -173,37 +244,96 @@ var WEEKS=[
  {t:'شعبان · الأسبوع الثالث',s:'تهيئة البيت',from:45,to:51,tasks:['حديث مع الأهل عن خطة رمضان في البيت']},
  {t:'شعبان · الأسبوع الأخير',s:'قبل رمضان',from:52,to:60,tasks:['اكتب خطة رمضان: موعد الختمة، مكان التراويح، الصدقة','قلّل السهر تدريجيًا','سامِح واطلب المسامحة']}
 ];
+var BASE=[{k:'salah',t:'الصلوات الخمس في وقتها',short:'الصلوات في وقتها',s:1,lock:true},{k:'quran',t:'وِرد القرآن',short:'الوِرد',s:8},{k:'adhkar',t:'أذكار الصباح والمساء',short:'الأذكار',s:15},{k:'qiyam',t:'ركعتان قبل النوم',short:'ركعتان قبل النوم',s:15},{k:'sawm',t:'صيام الاثنين والخميس',short:'صيام',s:22}];
+var SUG=['طلب علم: درس أو صفحة من كتاب','صلاة الضحى','صدقة ولو قليلة','صلة رحم','بر الوالدين','حفظ آيات','الاستغفار','قراءة في السيرة'];
+var MAXC=5;
+/* الإعداد: off = الأساسيات المرفوعة، custom = أعمال المستخدم، on = تفعيل الجدول الخاص */
+var C=S.cfg||{on:false,off:[],custom:[],name:''};
+function saveC(){S.cfg=C;save()}
+function baseOn(k){return !C.on||C.off.indexOf(k)<0}
 function habits(d,dow){
- var h=[{k:'salah',t:'الصلوات الخمس في وقتها',s:1},{k:'quran',t:d<=30?'وِرد القرآن: صفحتان':'وِرد القرآن: نصف جزء',s:8},{k:'adhkar',t:'أذكار الصباح والمساء',s:15},{k:'qiyam',t:'ركعتان قبل النوم',s:15}];
- if((dow===1||dow===4)&&d<59)h.push({k:'sawm',t:'صيام '+DN[dow],s:22});
- h.forEach(function(x){x.early=d<x.s});
+ var h=[];
+ BASE.forEach(function(b){if(!baseOn(b.k))return;
+  if(b.k==='sawm'){if((dow===1||dow===4)&&d<59)h.push({k:'sawm',t:'صيام '+DN[dow],early:d<b.s});return}
+  var t=b.k==='quran'?(d<=30?'وِرد القرآن: صفحتان':'وِرد القرآن: نصف جزء'):b.t;h.push({k:b.k,t:t,early:d<b.s})});
+ if(C.on)C.custom.forEach(function(c){if(c.days==='all'||c.days.indexOf(dow)>=0)h.push({k:'c'+c.id,t:c.t,mine:true})});
  return h}
-var total=0,done=0;var today=new Date();today.setHours(0,0,0,0);
+var today=new Date();today.setHours(0,0,0,0);
 var box=document.getElementById('weeks');
-WEEKS.forEach(function(w){
- var det=document.createElement('details');det.className='week';
- var body='<div class="wk-body">';
- if(w.tasks){body+='<div class="tasks"><b>مهام هذا الأسبوع</b>';w.tasks.forEach(function(t,i){var id='w'+w.from+'t'+i;total++;if(S[id])done++;body+='<label class="ck'+(S[id]?' done':'')+'"><input type="checkbox" data-id="'+id+'"'+(S[id]?' checked':'')+'><span>'+t+'</span></label>'});body+='</div>'}
- body+='<div class="days">';var wt=0,wd=0,open=false;
- for(var d=w.from;d<=w.to;d++){
-  var dt=new Date(start);dt.setDate(start.getDate()+d-1);var dow=dt.getDay();
-  var isT=dt.getTime()===today.getTime();if(isT)open=true;
-  var hd=d<=30?ar(d)+' رجب':ar(d-30)+' شعبان';
-  body+='<div class="day'+(isT?' today':'')+'"><div class="dh"><span>'+DN[dow]+' '+hd+'</span><span>'+ar(dt.getDate())+' '+MN[dt.getMonth()]+'</span></div>';
-  habits(d,dow).forEach(function(h){var id='d'+d+h.k;total++;wt++;if(S[id]){done++;wd++}body+='<label class="ck'+(S[id]?' done':'')+(h.early?' early':'')+'"><input type="checkbox" data-id="'+id+'"'+(S[id]?' checked':'')+'><span>'+h.t+'</span></label>'});
-  if(d>=59)body+='<div class="no">لا يُصام احتياطًا لرمضان</div>';
-  body+='</div>'}
- body+='</div></div>';
- det.innerHTML='<summary><div><div class="wk-t">'+w.t+'</div><div class="wk-s">'+w.s+'</div></div><div class="wk-n" data-w="'+w.from+'"></div></summary>'+body;
- if(open)det.open=true;box.appendChild(det)});
-if(today<start)box.firstChild.open=true;
-function refresh(){var t=0,c=0;document.querySelectorAll('#weeks input').forEach(function(i){t++;if(i.checked)c++});
+function dayDate(d){var dt=new Date(start);dt.setDate(start.getDate()+d-1);return dt}
+function render(){
+ box.innerHTML='';
+ WEEKS.forEach(function(w,wi){
+  var det=document.createElement('details');det.className='week';
+  var body='<div class="wk-body">',open=false;
+  if(w.tasks){body+='<div class="tasks"><b>مهام هذا الأسبوع</b>';w.tasks.forEach(function(t,i){var id='w'+w.from+'t'+i;body+=ck(id,t,'')});body+='</div>'}
+  body+='<div class="days">';
+  for(var d=w.from;d<=w.to;d++){
+   var dt=dayDate(d),dow=dt.getDay(),isT=dt.getTime()===today.getTime();if(isT)open=true;
+   var hd=d<=30?ar(d)+' رجب':ar(d-30)+' شعبان';
+   body+='<div class="day'+(isT?' today':'')+'"><div class="dh"><span>'+DN[dow]+' '+hd+'</span><span>'+ar(dt.getDate())+' '+MN[dt.getMonth()]+'</span></div>';
+   habits(d,dow).forEach(function(h){body+=ck('d'+d+h.k,h.t,(h.early?' early':'')+(h.mine?' mine':''))});
+   if(d>=59)body+='<div class="no">لا يُصام احتياطًا لرمضان</div>';
+   body+='</div>'}
+  body+='</div></div>';
+  det.innerHTML='<summary><div><div class="wk-t">'+w.t+'</div><div class="wk-s">'+w.s+'</div></div><div class="wk-n"></div></summary>'+body;
+  if(open||(wi===0&&today<start))det.open=true;box.appendChild(det)});
+ document.getElementById('modeBar').innerHTML=C.on?'<span class="tag-mine">جدولك الخاص مفعّل</span>':'';
+ refresh()}
+function ck(id,t,cls){return '<label class="ck'+cls+(S[id]?' done':'')+'"><input type="checkbox" data-id="'+id+'"'+(S[id]?' checked':'')+'><span>'+esc(t)+'</span></label>'}
+function refresh(){var t=0,c=0;box.querySelectorAll('input').forEach(function(i){t++;if(i.checked)c++});
  var p=t?Math.round(c*100/t):0;document.getElementById('fill').style.width=p+'%';document.getElementById('pct').textContent=ar(c)+' من '+ar(t)+' ('+ar(p)+'٪)';
- document.querySelectorAll('.week').forEach(function(wk){var a=wk.querySelectorAll('input'),n=0;a.forEach(function(i){if(i.checked)n++});wk.querySelector('.wk-n').textContent=ar(n)+' / '+ar(a.length)})}
+ box.querySelectorAll('.week').forEach(function(wk){var a=wk.querySelectorAll('input'),n=0;a.forEach(function(i){if(i.checked)n++});wk.querySelector('.wk-n').textContent=ar(n)+' / '+ar(a.length)})}
 box.addEventListener('change',function(e){var i=e.target;if(!i.dataset.id)return;if(i.checked)S[i.dataset.id]=1;else delete S[i.dataset.id];i.parentNode.classList.toggle('done',i.checked);save();refresh()});
 document.querySelectorAll('.mine input').forEach(function(i){i.value=S['t_'+i.dataset.k]||'';i.addEventListener('input',function(){S['t_'+i.dataset.k]=i.value;save()})});
-document.getElementById('reset').addEventListener('click',function(){Object.keys(S).forEach(function(k){if(k.indexOf('t_')!==0)delete S[k]});save();document.querySelectorAll('#weeks input').forEach(function(i){i.checked=false;i.parentNode.classList.remove('done')});refresh()});
-refresh();
+document.getElementById('reset').addEventListener('click',function(){Object.keys(S).forEach(function(k){if(k.indexOf('t_')!==0&&k!=='cfg')delete S[k]});save();render()});
+
+/* ---------- منشئ الجدول ---------- */
+var wd=document.getElementById('wdays'),selDays=[];
+wd.innerHTML=[6,0,1,2,3,4,5].map(function(i){return '<button type="button" class="wd" data-d="'+i+'" aria-pressed="false">'+DN[i]+'</button>'}).join('');
+wd.addEventListener('click',function(e){var b=e.target.closest('.wd');if(!b)return;var d=+b.dataset.d,ix=selDays.indexOf(d);if(ix<0)selDays.push(d);else selDays.splice(ix,1);b.setAttribute('aria-pressed',ix<0)});
+document.querySelectorAll('input[name=fq]').forEach(function(r){r.addEventListener('change',function(){wd.hidden=r.value!=='some'||!r.checked})});
+document.getElementById('sugs').innerHTML=SUG.map(function(s){return '<button type="button" class="sug">'+esc(s)+'</button>'}).join('');
+document.getElementById('sugs').addEventListener('click',function(e){var b=e.target.closest('.sug');if(!b)return;var i=document.getElementById('newT');i.value=b.textContent;i.focus()});
+function daysLabel(c){if(c.days==='all')return 'كل يوم';return c.days.slice().sort(function(a,b){return((a+1)%7)-((b+1)%7)}).map(function(d){return DN[d]}).join('، ')}
+function renderB(){
+ document.getElementById('baseList').innerHTML=BASE.map(function(b){var on=C.off.indexOf(b.k)<0;return '<label class="bl'+(b.lock?' lock':'')+'"><input type="checkbox" data-b="'+b.k+'"'+(on?' checked':'')+(b.lock?' disabled':'')+'><span>'+b.t+'</span></label>'}).join('');
+ document.getElementById('customList').innerHTML=C.custom.length?C.custom.map(function(c){return '<li><span><b>'+esc(c.t)+'</b><small>'+daysLabel(c)+'</small></span><button type="button" class="del" data-id="'+c.id+'" aria-label="حذف '+esc(c.t)+'">حذف</button></li>'}).join(''):'<li class="empty">لم تُضف أعمالًا بعد. اختر من الاقتراحات أو اكتب عملك.</li>';
+ document.getElementById('capNote').textContent=C.custom.length>=MAXC?'وصلت إلى '+ar(MAXC)+' أعمال، وهو الحد الذي يتسع له الجدول المطبوع.':'';
+ document.getElementById('pName').value=C.name||''}
+document.getElementById('baseList').addEventListener('change',function(e){var k=e.target.dataset.b;if(!k)return;var ix=C.off.indexOf(k);if(e.target.checked){if(ix>=0)C.off.splice(ix,1)}else if(ix<0)C.off.push(k);C.on=true;saveC();render()});
+document.getElementById('addB').addEventListener('click',addIt);
+document.getElementById('newT').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();addIt()}});
+function addIt(){var i=document.getElementById('newT'),t=i.value.trim();if(!t)return;if(C.custom.length>=MAXC){renderB();return}
+ var some=document.querySelector('input[name=fq]:checked').value==='some';
+ if(some&&!selDays.length){document.getElementById('capNote').textContent='اختر يومًا واحدًا على الأقل.';return}
+ C.custom.push({id:Date.now().toString(36),t:t,days:some?selDays.slice():'all'});C.on=true;i.value='';saveC();renderB();render()}
+document.getElementById('customList').addEventListener('click',function(e){var b=e.target.closest('.del');if(!b)return;C.custom=C.custom.filter(function(c){return c.id!==b.dataset.id});saveC();renderB();render()});
+document.getElementById('pName').addEventListener('input',function(e){C.name=e.target.value;saveC()});
+document.getElementById('useDef').addEventListener('click',function(){C.on=false;saveC();render();document.getElementById('pdfMsg').textContent='عُدت إلى الجدول الأساسي. أعمالك محفوظة، وتعود متى أضفت أو عدّلت.'});
+
+/* ---------- الطباعة ---------- */
+function cols(){var c=[];BASE.forEach(function(b){if(baseOn(b.k))c.push({k:b.k,t:b.short})});if(C.on)C.custom.forEach(function(x){c.push({k:'c',t:x.t,days:x.days})});return c}
+function pageHTML(title,sub,a,b,notes){
+ var cs=cols(),fs=cs.length>7?8:9;
+ var head='<tr><th>اليوم</th><th>التاريخ</th>'+cs.map(function(c){return '<th>'+esc(c.t)+'</th>'}).join('')+'</tr>';
+ var rows='';for(var d=a;d<=b;d++){var dt=dayDate(d),dow=dt.getDay();var hd=d<=30?ar(d)+' رجب':ar(d-30)+' شعبان';
+  rows+='<tr'+([8,15,22,38,45,52].indexOf(d)>=0?' class="wk"':'')+'><td class="h">'+hd+'</td><td class="g">'+DN[dow]+' '+ar(dt.getDate())+' '+MN[dt.getMonth()]+'</td>'+cs.map(function(c){var on=c.k==='sawm'?((dow===1||dow===4)&&d<59):(c.k==='c'?(c.days==='all'||c.days.indexOf(dow)>=0):true);return on?'<td class="c"><i></i></td>':'<td class="x"></td>'}).join('')+'</tr>'}
+ return '<div class="pp" style="font-size:'+fs+'pt"><div class="pt"><div><div class="pk">ازرع قبل أن تحصد · برنامج ستين يومًا</div><div class="ph">'+title+'</div><div class="ps">'+sub+'</div></div><div class="pn">'+(C.name?esc(C.name):'الاسم: ..............................')+'</div></div><table>'+head+rows+'</table><ul class="pl">'+notes.map(function(n){return '<li>'+n+'</li>'}).join('')+'</ul><div class="pf">مع الصحابة · ma3elsahaba.com/rajab</div></div>'}
+document.getElementById('pdfB').addEventListener('click',function(){
+ var msg=document.getElementById('pdfMsg'),btn=this;
+ if(!window.htmlToImage||!window.jspdf){msg.textContent='تعذّر تحميل أداة إنشاء الملف. تأكد من الاتصال وأعد المحاولة.';return}
+ btn.disabled=true;msg.textContent='جارٍ إنشاء الملف...';
+ var root=document.getElementById('printRoot');
+ root.innerHTML=pageHTML('رجب: الزرع','ابدأ بالتوبة، ثم بذرة جديدة كل أسبوع ولا تترك التي قبلها',1,30,['الأسبوع الأول: التوبة، وردّ مظلمة، وإغلاق ثلاثة أبواب ﴿فَلَا تَظْلِمُوا فِيهِنَّ أَنْفُسَكُمْ﴾','أبوابي الثلاثة: (١) ..................... (٢) ..................... (٣) .....................'])+
+  pageHTML('شعبان: السقي','زِد الجرعة: أكثر شهرٍ صامه النبي ﷺ بعد رمضان',31,60,['من عليه قضاءٌ من رمضان الماضي فليقضه قبل آخر شعبان','لا تصم آخر يوم أو يومين احتياطًا لرمضان إلا إن وافق صومًا اعتدته (صحيح البخاري ١٩١٤)','التواريخ فلكية، والعبرة برؤية الهلال']);
+ var pages=root.querySelectorAll('.pp'),pdf=new window.jspdf.jsPDF({unit:'mm',format:'a4'}),i=0;
+ (document.fonts?document.fonts.ready:Promise.resolve()).then(function next(){
+  if(i>=pages.length){pdf.save('جدولي - رجب وشعبان.pdf');root.innerHTML='';btn.disabled=false;msg.textContent='تم. افتح الملف واطبعه على ورق A4.';return}
+  return window.htmlToImage.toJpeg(pages[i],{quality:.92,pixelRatio:2,backgroundColor:'#ffffff'}).then(function(u){if(i)pdf.addPage();pdf.addImage(u,'JPEG',0,0,210,297);i++;return next()})
+ }).catch(function(){root.innerHTML='';btn.disabled=false;msg.textContent='حدث خطأ أثناء إنشاء الملف. أعد المحاولة.'});
+});
+renderB();render();
 var root=document.documentElement,tB=document.getElementById('themeT');
 function isD(){return root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches}
 function syncT(){var d=isD();tB.classList.toggle('dark',d);tB.setAttribute('aria-label',d?'الوضع النهاري':'الوضع الليلي')}
@@ -211,4 +341,5 @@ try{var th=localStorage.getItem('ms-theme');if(th)root.dataset.theme=th}catch(e)
 syncT();tB.onclick=function(){var t=isD()?'light':'dark';root.dataset.theme=t;try{localStorage.setItem('ms-theme',t)}catch(e){}syncT()};
 })();
 </script>
+
 </body></html>
