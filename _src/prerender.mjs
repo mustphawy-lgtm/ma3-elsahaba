@@ -15,7 +15,7 @@ for (const k of keys) {
   const r = await p.evaluate((k) => ({ t: document.title, d: document.querySelector('meta[name="description"]')?.content || '', v: k === 'map' ? '' : document.getElementById('view').innerHTML }), k);
   const l = L.find(x => x.id === k), url = ORIGIN + pathOf(k);
   const desc = r.d || '';
-  const img = l ? `https://i.ytimg.com/vi/${(l.parts && l.parts[0] && l.parts[0].video) || l.video}/hqdefault.jpg` : `${ORIGIN}/og.jpg`;
+  const img = l ? `https://i.ytimg.com/vi/${(l.parts && l.parts[0] && l.parts[0].video) || l.video}/hqdefault.jpg` : `${ORIGIN}/og-light.jpg`;
   const ld = [];
   if (k === 'home') ld.push({ "@context": "https://schema.org", "@type": "WebSite", "name": "مع الصحابة", "alternateName": ["Ma3 El Sahaba", "Ma3elsahaba", "Ma3 Elsahaba", "Maa Al Sahaba", "With the Sahaba", "With the Companions", "مع الصحابه", "ma3elsahaba.com"], "url": ORIGIN + '/', "inLanguage": "ar", "description": desc, "author": person },
     { "@context": "https://schema.org", "@type": "ItemList", "name": "حلقات مع الصحابة", "itemListElement": L.map((x, i) => ({ "@type": "ListItem", "position": i + 1, "name": x.name, "url": ORIGIN + pathOf(x.id) })) });
