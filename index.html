@@ -49,6 +49,14 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .nav a{font-family:var(--f-ui);font-size:14px;text-decoration:none;color:var(--muted);padding:7px 12px;border-radius:999px}
 .nav a[aria-current="page"]{color:var(--ink);background:var(--sheet);box-shadow:inset 0 0 0 1px var(--rule)}
 .nav a:hover{color:var(--ink)}
+.nav a.nav-season{color:var(--c-gold);box-shadow:inset 0 0 0 1px var(--c-gold);display:inline-flex;align-items:center;gap:6px}
+.nav a.nav-season::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.nav a.nav-season:hover{background:var(--c-gold-s);color:var(--c-gold)}
+.bar.scrolled .nav a.nav-season{color:var(--c-gold);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c-gold) 70%,transparent)}
+.ns-s{display:none}
+@media (max-width:560px){.bar.scrolled .nav a.nav-season::before,.bar.scrolled .ns-l,.bar.scrolled .theme-t{display:none}.bar.scrolled .ns-s{display:inline}.bar.scrolled .nav{overflow-x:auto;scrollbar-width:none}.bar.scrolled .nav::-webkit-scrollbar{display:none}}
+@media (max-width:420px){.bar.scrolled nav.nav a{padding:6px 4px;font-size:11.5px}.bar.scrolled nav.nav a.nav-season{padding:4px 7px}}
+@media (max-width:380px){.bar.scrolled nav.nav a{padding:6px 3px;font-size:11px}.bar.scrolled nav.nav a.nav-season{padding:4px 6px}.bar.scrolled nav.nav{gap:0}}
 
 /* الرئيسية */
 .hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;align-items:end;padding-block:48px 40px;border-bottom:1px solid var(--rule)}
@@ -870,6 +878,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
       <a href="/map/" data-v="map">رحلة السيرة</a>
       <a href="/sifat/" data-v="sifat">صفاتهم</a>
       <a href="/about/" data-v="about">عن السلسلة</a>
+      <a class="nav-season" href="/rajab/" aria-label="برنامج موسمي"><span class="ns-l">برنامج موسمي</span><span class="ns-s">رجب</span></a>
       <button class="theme-t" id="themeT" type="button" aria-label="الوضع الليلي"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1Z"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><g stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg></button>
     </nav>
   </header>
