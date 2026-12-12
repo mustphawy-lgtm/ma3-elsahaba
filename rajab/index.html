@@ -122,6 +122,14 @@ th{font-weight:500;color:var(--muted);font-size:13px}
 .pp td.c i{display:inline-block;width:13px;height:13px;border:1.4px solid #2C6E49;border-radius:3px}.pp td.x{background:#EFECE4}
 .pp tr.wk td{border-top:2px solid #A9822F}
 .pl{font-size:12px;margin:12px 0 0;padding-inline-start:18px;line-height:1.8}.pf{font-size:11px;color:#6E7183;margin-top:auto}
+.ep{display:block;position:relative;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#000;border:1px solid var(--rule);cursor:pointer;padding:0;width:100%;font:inherit}
+.ep img{width:100%;height:100%;object-fit:cover;display:block;opacity:.92;transition:opacity .2s}.ep:hover img{opacity:1}
+.ep .epl{position:absolute;inset:0;margin:auto;width:76px;height:76px;border-radius:50%;background:var(--gold);display:grid;place-items:center;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+.ep .epl svg{width:30px;height:30px;margin-inline-start:4px;fill:#fff}
+.ep iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ep-meta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;margin-top:12px}
+.ep-meta b{font-weight:600;font-size:17px}.ep-meta small{display:block;color:var(--muted);font-size:13px}
+.ep-meta a{font-size:14px;color:var(--gold);text-decoration:none;white-space:nowrap}
 .vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
 .vid{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink);background:var(--sheet);border:1px solid var(--rule);border-radius:16px;padding:10px;transition:border-color .2s}
 .vid:hover{border-color:var(--gold)}
@@ -147,6 +155,13 @@ footer{padding:30px 0 50px;font-size:13px;color:var(--muted);border-top:1px soli
 </div>
 <p class="fine">التواريخ بالحساب الفلكي، والعبرة برؤية الهلال.</p>
 </div>
+
+<section id="episode">
+<h2>حلقة البرنامج</h2>
+<p class="sub">ابدأ من هنا: الفكرة كلها، وكيف تبدأ ولو كنتَ بعيدًا تمامًا.</p>
+<button class="ep" id="epBtn" type="button" aria-label="تشغيل الحلقة: ابدأ بعشر آيات"><img src="https://i.ytimg.com/vi/r-dOPYmqZfo/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/r-dOPYmqZfo/hqdefault.jpg'" alt="" loading="eager"><span class="epl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></span></button>
+<div class="ep-meta"><div><b>ابدأ بعشر آيات: كلام غير معتاد عن شهر رجب</b><small>أ. مصطفى خالد · ٤٣:٥١</small></div><a href="https://www.youtube.com/watch?v=r-dOPYmqZfo" target="_blank" rel="noopener">شاهد على يوتيوب ←</a></div>
+</section>
 
 <section>
 <h2>الفكرة</h2>
@@ -245,6 +260,7 @@ footer{padding:30px 0 50px;font-size:13px;color:var(--muted);border-top:1px soli
 <script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
+document.getElementById('epBtn').addEventListener('click',function(){var b=this;b.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/r-dOPYmqZfo?rel=0&autoplay=1" title="ابدأ بعشر آيات" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';b.style.cursor='default';b.removeAttribute('aria-label')});
 (function(){
 var KEY='ma3-rajab-1448',S={};
 try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){S={}}
